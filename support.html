@@ -15,7 +15,7 @@
   .nav{max-width:800px;margin:0 auto;padding:0 24px;height:64px;display:flex;
     align-items:center;justify-content:space-between}
   .brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;letter-spacing:2px}
-  .brand .dot{width:20px;height:20px;border-radius:50%;background:var(--accent);box-shadow:inset -5px 0 0 var(--bg)}
+  .brand .app-icon{width:28px;height:28px;border-radius:7px;object-fit:cover;display:block}
   .nav-right{display:flex;align-items:center;gap:16px}
   .home{font-size:13px;color:var(--muted)}
   .lang-switch{display:flex;gap:2px;background:rgba(92,140,112,.12);border-radius:999px;padding:3px}
@@ -35,7 +35,7 @@
 <body>
 <header>
   <div class="nav">
-    <div class="brand"><span class="dot"></span><span data-zh="留白" data-en="Liubai">留白</span></div>
+    <div class="brand"><img class="app-icon" src="app-icon.png" alt="留白 Liubai"/><span data-zh="留白" data-en="Liubai">留白</span></div>
     <div class="nav-right">
       <a class="home" data-zh="返回首页" data-en="Home" href="index.html">返回首页</a>
       <div class="lang-switch">

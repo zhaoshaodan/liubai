@@ -22,8 +22,7 @@
     background:rgba(247,245,237,.82);border-bottom:1px solid rgba(92,140,112,.12)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
   .brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;letter-spacing:2px}
-  .brand .dot{width:22px;height:22px;border-radius:50%;background:var(--accent);
-    box-shadow:inset -5px 0 0 var(--bg)}
+  .brand .app-icon{width:30px;height:30px;border-radius:8px;object-fit:cover;display:block}
   .nav-right{display:flex;align-items:center;gap:10px}
   .lang-switch{display:flex;gap:2px;background:rgba(92,140,112,.12);border-radius:999px;padding:3px}
   .lang-switch button{border:0;background:transparent;color:var(--muted);font-size:12px;
@@ -106,7 +105,7 @@
 <body>
 <header>
   <div class="wrap nav">
-    <div class="brand"><span class="dot"></span><span data-zh="留白" data-en="Liubai">留白</span></div>
+    <div class="brand"><img class="app-icon" src="app-icon.png" alt="留白 Liubai"/><span data-zh="留白" data-en="Liubai">留白</span></div>
     <div class="nav-right">
       <div class="lang-switch">
         <button type="button" data-lang-btn="zh">中</button>
@@ -203,8 +202,8 @@
 <footer>
   <div class="wrap">
     <div class="links">
-      <a data-zh="技术支持" data-en="Support" data-zh-href="support.html" data-en-href="support-en.html" href="support.html">技术支持</a>
-      <a data-zh="隐私政策" data-en="Privacy Policy" data-zh-href="privacy.html" data-en-href="privacy-en.html" href="privacy.html">隐私政策</a>
+      <a data-zh="技术支持" data-en="Support" href="support.html">技术支持</a>
+      <a data-zh="隐私政策" data-en="Privacy Policy" href="privacy.html">隐私政策</a>
       <a data-zh="联系我们" data-en="Contact Us" href="mailto:yctou2026@163.com">联系我们</a>
     </div>
     <p data-zh="© 留白 Liubai · 给你的时间，留一点空白" data-en="© Liubai · Leave a little blank for your time.">© 留白 Liubai · 给你的时间，留一点空白</p>
@@ -221,9 +220,6 @@
     });
     document.querySelectorAll('[data-zh-html]').forEach(function(el){
       el.innerHTML = el.getAttribute(zh ? 'data-zh-html' : 'data-en-html');
-    });
-    document.querySelectorAll('[data-zh-href]').forEach(function(el){
-      el.setAttribute('href', el.getAttribute(zh ? 'data-zh-href' : 'data-en-href'));
     });
     document.querySelectorAll('[data-lang-btn]').forEach(function(b){
       b.classList.toggle('active', b.getAttribute('data-lang-btn') === lang);
