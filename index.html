@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>留白 Liubai — 放下手机，给自己留一片空白</title>
+<meta name="description" content="留白是一款帮助你放下手机、专注当下的自律工具。专注倒计时、深度专注、每日挑战、成就体系，所有数据仅保存在本地。" />
+<style>
+  :root{
+    --bg:#F7F5ED; --card:#FCFCF7; --accent:#5C8C70; --accent-dark:#4A7359;
+    --sand:#E0CCA8; --mist:#A6C2BA; --text:#2C332E; --muted:#6B756E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* 导航 */
+  header{position:sticky;top:0;z-index:10;backdrop-filter:saturate(180%) blur(14px);
+    background:rgba(247,245,237,.82);border-bottom:1px solid rgba(92,140,112,.12)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;letter-spacing:2px}
+  .brand .dot{width:22px;height:22px;border-radius:50%;background:var(--accent);
+    box-shadow:inset -5px 0 0 var(--bg)}
+  .nav-right{display:flex;align-items:center;gap:10px}
+  .lang-switch{display:flex;gap:2px;background:rgba(92,140,112,.12);border-radius:999px;padding:3px}
+  .lang-switch button{border:0;background:transparent;color:var(--muted);font-size:12px;
+    padding:5px 11px;border-radius:999px;cursor:pointer;transition:.2s}
+  .lang-switch button.active{background:var(--accent);color:#fff}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:10px 20px;border-radius:999px;
+    font-size:14px;font-weight:600;transition:.2s;white-space:nowrap}
+  .btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+
+  /* Hero */
+  .hero{padding:80px 0 64px;text-align:center}
+  .hero .tag{display:inline-block;font-size:13px;letter-spacing:3px;color:var(--accent);
+    border:1px solid var(--mist);border-radius:999px;padding:6px 18px;margin-bottom:26px}
+  .hero h1{font-size:56px;line-height:1.15;letter-spacing:6px;font-weight:600;margin-bottom:18px}
+  .hero h1 span{color:var(--accent)}
+  .hero p.sub{font-size:19px;color:var(--muted);max-width:600px;margin:0 auto 32px}
+  .hero .cta .btn{padding:14px 30px;font-size:16px}
+  .store-note{margin-top:16px;font-size:12px;color:var(--muted)}
+
+  /* 手机示意 */
+  .phone-stage{display:flex;justify-content:center;margin-top:56px}
+  .phone{width:268px;height:548px;background:var(--card);border:10px solid #2C332E;border-radius:42px;
+    box-shadow:0 30px 60px rgba(44,51,46,.18);padding:26px 20px;position:relative;overflow:hidden}
+  .phone .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100px;height:20px;
+    background:#2C332E;border-radius:0 0 16px 16px}
+  .phone .label{font-size:13px;color:var(--muted);text-align:center;margin-top:18px;letter-spacing:2px}
+  .ring{width:180px;height:180px;margin:44px auto 0;border-radius:50%;
+    background:conic-gradient(var(--accent) 0 72%,rgba(166,194,186,.28) 72% 100%);
+    display:flex;align-items:center;justify-content:center}
+  .ring .inner{width:146px;height:146px;border-radius:50%;background:var(--card);
+    display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .time{font-size:38px;font-weight:600;color:var(--accent);letter-spacing:1px}
+  .ring .unit{font-size:12px;color:var(--muted);letter-spacing:2px}
+  .phone .pill{margin:34px auto 0;width:150px;height:40px;border-radius:999px;background:var(--mist);opacity:.5}
+
+  /* 功能区 */
+  section.features{padding:40px 0 20px}
+  .sec-head{text-align:center;margin-bottom:48px}
+  .sec-head h2{font-size:32px;letter-spacing:2px;margin-bottom:10px}
+  .sec-head p{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--card);border:1px solid rgba(92,140,112,.1);border-radius:20px;
+    padding:30px 26px;transition:.25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(44,51,46,.08)}
+  .card .ico{width:46px;height:46px;border-radius:14px;background:var(--mist);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .card .ico svg{width:24px;height:24px;stroke:var(--accent-dark);fill:none;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{font-size:14px;color:var(--muted)}
+
+  /* Pro */
+  section.pro{padding:70px 0}
+  .pro-box{background:var(--accent);color:#fff;border-radius:28px;padding:52px 48px;
+    display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+  .pro-box h2{font-size:30px;letter-spacing:2px;margin-bottom:12px}
+  .pro-box p{opacity:.85;max-width:480px;margin-bottom:20px}
+  .pro-box ul{list-style:none;margin-bottom:26px}
+  .pro-box li{padding:5px 0;font-size:15px}
+  .pro-box li:before{content:"✓";margin-right:10px;color:var(--sand);font-weight:700}
+  .pro-box .btn{background:#fff;color:var(--accent-dark)}
+
+  /* 隐私 */
+  section.privacy{padding:10px 0 70px;text-align:center}
+  .privacy h2{font-size:26px;letter-spacing:2px;margin-bottom:12px}
+  .privacy p{color:var(--muted);max-width:640px;margin:0 auto}
+
+  /* 页脚 */
+  footer{border-top:1px solid rgba(92,140,112,.12);padding:36px 0;text-align:center;
+    font-size:13px;color:var(--muted)}
+  footer .links{display:flex;gap:24px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+  footer .links a:hover{color:var(--accent)}
+
+  @media(max-width:820px){
+    .hero h1{font-size:40px}.grid{grid-template-columns:1fr}
+    .pro-box{padding:36px 26px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="dot"></span><span data-zh="留白" data-en="Liubai">留白</span></div>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <button type="button" data-lang-btn="zh">中</button>
+        <button type="button" data-lang-btn="en">EN</button>
+      </div>
+      <a class="btn" data-zh="下载 App" data-en="Download" href="https://apps.apple.com/cn/app/id6836676355">下载 App</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <span class="tag" data-zh="放下手机 · 专注当下" data-en="Put down your phone · Stay present">放下手机 · 专注当下</span>
+      <h1 data-zh-html="给自己<span>留白</span>" data-en-html="Leave a little <span>blank</span> for yourself">给自己<span>留白</span></h1>
+      <p class="sub" data-zh="在信息不断涌入的时代，把注意力还给眼前。留白不打断你，只是温柔地提醒：此刻，该专注了。" data-en="In a world of endless notifications, bring your attention back to what's in front of you. Liubai doesn't nag — it simply reminds you, softly.">在信息不断涌入的时代，把注意力还给眼前。留白不打断你，只是温柔地提醒：此刻，该专注了。</p>
+      <div class="cta">
+        <a class="btn" data-zh="在 App Store 下载" data-en="Download on the App Store" href="https://apps.apple.com/cn/app/id6836676355">在 App Store 下载</a>
+      </div>
+      <p class="store-note" data-zh="适用于 iPhone · iOS 16.0 或更高版本" data-en="For iPhone · Requires iOS 16.0 or later">适用于 iPhone · iOS 16.0 或更高版本</p>
+
+      <div class="phone-stage">
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="label" data-zh="专注倒计时" data-en="Focus Timer">专注倒计时</div>
+          <div class="ring"><div class="inner"><div class="time">25:00</div><div class="unit" data-zh="专注中" data-en="FOCUSING">专注中</div></div></div>
+          <div class="pill"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="sec-head">
+        <h2 data-zh="把时间，还给自己" data-en="Give your time back to you">把时间，还给自己</h2>
+        <p data-zh="简单、安静、有效的自律工具" data-en="A simple, quiet, and effective self-discipline tool">简单、安静、有效的自律工具</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
+          <h3 data-zh="专注倒计时" data-en="Focus Timer">专注倒计时</h3>
+          <p data-zh="选一段时长，开启一段专注。优雅的圆环倒计时，陪你安静地完成每一段与自己的约定。" data-en="Pick a duration and start a session. An elegant ring countdown quietly keeps you company as you honor each small promise to yourself.">选一段时长，开启一段专注。优雅的圆环倒计时，陪你安静地完成每一段与自己的约定。</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12h6"/></svg></div>
+          <h3 data-zh="深度专注" data-en="Deep Focus">深度专注</h3>
+          <p data-zh="选择想暂时远离的 App，专注期间将其屏蔽，帮你真正「放下」。从此不再被消息打断。" data-en="Choose the apps you want to step away from. They'll be shielded during your session, so you can truly let go — no more interruptions.">选择想暂时远离的 App，专注期间将其屏蔽，帮你真正「放下」。从此不再被消息打断。</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.1l5.8-.8z"/></svg></div>
+          <h3 data-zh="每日挑战" data-en="Daily Challenge">每日挑战</h3>
+          <p data-zh="为自己设定每天的放下目标，打卡记录每一次坚持。连续天数越多，越能感受到积累的力量。" data-en="Set a daily goal and check in with every session. The longer your streak, the more you feel the power of small, consistent wins.">为自己设定每天的放下目标，打卡记录每一次坚持。连续天数越多，越能感受到积累的力量。</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8 14l-2 7 6-3 6 3-2-7"/></svg></div>
+          <h3 data-zh="成就体系" data-en="Achievements">成就体系</h3>
+          <p data-zh="完成首次专注、累计 10 小时、连续 7 天……每一步成长，都值得一枚勋章。" data-en="Finish your first session, log 10 hours, keep a 7-day streak… every step of growth earns its own badge.">完成首次专注、累计 10 小时、连续 7 天……每一步成长，都值得一枚勋章。</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3 data-zh="数据统计" data-en="Insights & Stats">数据统计</h3>
+          <p data-zh="按天、按周、按月回顾你的专注时长，看见时间如何一点点被找回。" data-en="Review your focus time by day, week, or month and watch yourself reclaim your time, one session at a time.">按天、按周、按月回顾你的专注时长，看见时间如何一点点被找回。</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
+          <h3 data-zh="隐私优先" data-en="Privacy First">隐私优先</h3>
+          <p data-zh="所有数据仅保存在设备本地，无需注册，不收集、不上传任何个人信息。" data-en="All data stays on your device. No sign-up required. We never collect or upload any personal information.">所有数据仅保存在设备本地，无需注册，不收集、不上传任何个人信息。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pro">
+      <div class="pro-box">
+        <div>
+          <h2 data-zh="留白 Pro" data-en="Liubai Pro">留白 Pro</h2>
+          <p data-zh="解锁全部高级功能，让深度专注更自由、更彻底。" data-en="Unlock all premium features and make Deep Focus freer and more thorough.">解锁全部高级功能，让深度专注更自由、更彻底。</p>
+          <ul>
+            <li data-zh="深度专注可屏蔽任意数量的 App" data-en="Shield an unlimited number of apps in Deep Focus">深度专注可屏蔽任意数量的 App</li>
+            <li data-zh="深度专注单次时长不限" data-en="Unlimited Deep Focus session length">深度专注单次时长不限</li>
+            <li data-zh="自定义专注时长（5–120 分钟）" data-en="Custom focus durations (5–120 minutes)">自定义专注时长（5–120 分钟）</li>
+            <li data-zh="解锁全部高级功能" data-en="Unlock every premium feature">解锁全部高级功能</li>
+          </ul>
+        </div>
+        <a class="btn" data-zh="立即体验" data-en="Get started" href="https://apps.apple.com/cn/app/id6836676355">立即体验</a>
+      </div>
+    </section>
+
+    <section class="privacy">
+      <h2 data-zh="你的时间，只属于你" data-en="Your time belongs to you">你的时间，只属于你</h2>
+      <p data-zh="留白完全离线运行，无需注册登录，不含广告，也不接入任何第三方追踪。你的专注记录、挑战与设置，只保存在你的设备中。" data-en="Liubai runs fully offline — no account, no ads, no third-party tracking. Your focus records, challenges, and settings stay only on your device.">留白完全离线运行，无需注册登录，不含广告，也不接入任何第三方追踪。你的专注记录、挑战与设置，只保存在你的设备中。</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a data-zh="技术支持" data-en="Support" data-zh-href="support.html" data-en-href="support-en.html" href="support.html">技术支持</a>
+      <a data-zh="隐私政策" data-en="Privacy Policy" data-zh-href="privacy.html" data-en-href="privacy-en.html" href="privacy.html">隐私政策</a>
+      <a data-zh="联系我们" data-en="Contact Us" href="mailto:yctou2026@163.com">联系我们</a>
+    </div>
+    <p data-zh="© 留白 Liubai · 给你的时间，留一点空白" data-en="© Liubai · Leave a little blank for your time.">© 留白 Liubai · 给你的时间，留一点空白</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  function apply(lang){
+    var zh = lang === 'zh';
+    document.documentElement.lang = zh ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-zh]').forEach(function(el){
+      el.textContent = el.getAttribute(zh ? 'data-zh' : 'data-en');
+    });
+    document.querySelectorAll('[data-zh-html]').forEach(function(el){
+      el.innerHTML = el.getAttribute(zh ? 'data-zh-html' : 'data-en-html');
+    });
+    document.querySelectorAll('[data-zh-href]').forEach(function(el){
+      el.setAttribute('href', el.getAttribute(zh ? 'data-zh-href' : 'data-en-href'));
+    });
+    document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-lang-btn') === lang);
+    });
+    document.title = zh
+      ? '留白 Liubai — 放下手机，给自己留一片空白'
+      : 'Liubai — Put down your phone, leave a little blank';
+    try{ localStorage.setItem('liubai-lang', lang); }catch(e){}
+  }
+
+  var saved = null;
+  try{ saved = localStorage.getItem('liubai-lang'); }catch(e){}
+  var initial;
+  if(saved === 'zh' || saved === 'en'){
+    initial = saved;
+  }else{
+    initial = (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+  }
+
+  document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.getAttribute('data-lang-btn')); });
+  });
+  apply(initial);
+})();
+</script>
+</body>
+</html>
