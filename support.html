@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>留白 Liubai - 技术支持</title>
+<style>
+  :root{ --bg:#F7F5ED; --card:#FCFCF7; --accent:#5C8C70; --mist:#A6C2BA; --text:#2C332E; --muted:#6B756E; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  header{position:sticky;top:0;z-index:10;backdrop-filter:saturate(180%) blur(14px);
+    background:rgba(247,245,237,.85);border-bottom:1px solid rgba(92,140,112,.12)}
+  .nav{max-width:800px;margin:0 auto;padding:0 24px;height:64px;display:flex;
+    align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;letter-spacing:2px}
+  .brand .dot{width:20px;height:20px;border-radius:50%;background:var(--accent);box-shadow:inset -5px 0 0 var(--bg)}
+  .nav-right{display:flex;align-items:center;gap:16px}
+  .home{font-size:13px;color:var(--muted)}
+  .lang-switch{display:flex;gap:2px;background:rgba(92,140,112,.12);border-radius:999px;padding:3px}
+  .lang-switch button{border:0;background:transparent;color:var(--muted);font-size:12px;
+    padding:5px 11px;border-radius:999px;cursor:pointer;transition:.2s}
+  .lang-switch button.active{background:var(--accent);color:#fff}
+  .doc{max-width:800px;margin:0 auto;padding:48px 24px 80px}
+  h1{font-size:30px;letter-spacing:2px;margin-bottom:24px}
+  h2{font-size:20px;margin:36px 0 14px;color:var(--accent)}
+  p{margin-bottom:14px}
+  .faq{background:var(--card);border:1px solid rgba(92,140,112,.1);border-radius:16px;padding:8px 24px;margin-bottom:12px}
+  .faq p{margin:14px 0}
+  .note{background:rgba(224,204,168,.22);border-radius:12px;padding:14px 18px;font-size:14px;color:var(--muted)}
+  .sign{margin-top:28px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand"><span class="dot"></span><span data-zh="留白" data-en="Liubai">留白</span></div>
+    <div class="nav-right">
+      <a class="home" data-zh="返回首页" data-en="Home" href="index.html">返回首页</a>
+      <div class="lang-switch">
+        <button type="button" data-lang-btn="zh">中</button>
+        <button type="button" data-lang-btn="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="doc">
+  <h1 data-zh="留白 Liubai - 技术支持" data-en="Liubai - Technical Support">留白 Liubai - 技术支持</h1>
+  <p data-zh-html="感谢您使用 <strong>留白 Liubai</strong>！这是一款帮助你放下手机、专注当下的自律工具。它不打断你，只是温柔地提醒：此刻，把注意力还给眼前。" data-en-html="Thank you for using <strong>Liubai</strong>! It's a self-discipline tool that helps you put down your phone and stay present. It doesn't nag you — it simply reminds you, softly, to bring your attention back to the moment.">感谢您使用 <strong>留白 Liubai</strong>！这是一款帮助你放下手机、专注当下的自律工具。它不打断你，只是温柔地提醒：此刻，把注意力还给眼前。</p>
+
+  <h2 data-zh="常见问题" data-en="FAQ">常见问题</h2>
+  <div class="faq">
+    <p data-zh-html="<strong>1. 专注倒计时如何使用？</strong><br/>在「专注」页选择时长，点击「开始」即可进入专注。专注期间建议把手机放下，安心做自己的事。" data-en-html="<strong>1. How do I use the focus timer?</strong><br/>Pick a duration on the Focus tab and tap Start. During a session, put your phone down and focus on what matters."><strong>1. 专注倒计时如何使用？</strong><br/>在「专注」页选择时长，点击「开始」即可进入专注。专注期间建议把手机放下，安心做自己的事。</p>
+    <p data-zh-html="<strong>2. 深度专注是什么？</strong><br/>开启后，你可以选择想在专注期间暂时远离的 App，专注时它们会被屏蔽，帮你真正「放下」。首次使用会请求「屏幕使用时间」授权，请允许后即可生效。" data-en-html="<strong>2. What is Deep Focus?</strong><br/>Turn it on and choose the apps you want to step away from. They'll be shielded during your session, so you can truly let go. On first use you'll be asked to authorize Screen Time — please allow it to take effect."><strong>2. 深度专注是什么？</strong><br/>开启后，你可以选择想在专注期间暂时远离的 App，专注时它们会被屏蔽，帮你真正「放下」。首次使用会请求「屏幕使用时间」授权，请允许后即可生效。</p>
+    <p data-zh-html="<strong>3. 如何设置每日目标？</strong><br/>在「挑战」页或右上角「设置」中，可选择每日 1–4 小时的专注目标，完成后即可打卡。" data-en-html="<strong>3. How do I set a daily goal?</strong><br/>On the Challenge tab or in Settings (top-right), choose a daily focus goal from 1 to 4 hours. Complete it to check in."><strong>3. 如何设置每日目标？</strong><br/>在「挑战」页或右上角「设置」中，可选择每日 1–4 小时的专注目标，完成后即可打卡。</p>
+    <p data-zh-html="<strong>4. 订阅如何管理或取消？</strong><br/>在「设置」中点击订阅卡片，或前往 iPhone「设置」→ 你的 Apple ID →「订阅」中管理。" data-en-html="<strong>4. How do I manage or cancel my subscription?</strong><br/>Tap the subscription card in Settings, or go to iPhone Settings → your Apple ID → Subscriptions."><strong>4. 订阅如何管理或取消？</strong><br/>在「设置」中点击订阅卡片，或前往 iPhone「设置」→ 你的 Apple ID →「订阅」中管理。</p>
+    <p data-zh-html="<strong>5. 恢复购买失败怎么办？</strong><br/>请确认使用的是购买时的同一个 Apple ID，并在订阅页点击「恢复购买」。" data-en-html="<strong>5. What if Restore Purchases fails?</strong><br/>Make sure you're using the same Apple ID you used to purchase, then tap Restore Purchases on the subscription page."><strong>5. 恢复购买失败怎么办？</strong><br/>请确认使用的是购买时的同一个 Apple ID，并在订阅页点击「恢复购买」。</p>
+  </div>
+
+  <h2 data-zh="联系我们" data-en="Contact Us">联系我们</h2>
+  <p data-zh="如您在使用过程中遇到任何问题，或对功能有建议，请通过以下方式联系我们：" data-en="If you run into any issues or have suggestions, please reach out via:">如您在使用过程中遇到任何问题，或对功能有建议，请通过以下方式联系我们：</p>
+  <p data-zh-html="<strong>联系邮箱：</strong> <a href='mailto:yctou2026@163.com'>yctou2026@163.com</a>" data-en-html="<strong>Email:</strong> <a href='mailto:yctou2026@163.com'>yctou2026@163.com</a>"><strong>联系邮箱：</strong> <a href="mailto:yctou2026@163.com">yctou2026@163.com</a></p>
+  <p data-zh="我们通常会在 48 小时内回复您。" data-en="We usually reply within 48 hours.">我们通常会在 48 小时内回复您。</p>
+  <p class="note" data-zh="⚠️ 温馨提示：本应用所有数据（专注记录、挑战、设置）仅保存在您的设备本地，不包含云端备份。卸载应用后，这些数据将被永久删除，请知悉。" data-en="⚠️ Note: All data (focus records, challenges, settings) is stored locally on your device and is not backed up to the cloud. Uninstalling the app will permanently delete this data.">⚠️ 温馨提示：本应用所有数据（专注记录、挑战、设置）仅保存在您的设备本地，不包含云端备份。卸载应用后，这些数据将被永久删除，请知悉。</p>
+  <p class="sign" data-zh="—— 留白 Liubai 开发团队" data-en="— The Liubai Team">—— 留白 Liubai 开发团队</p>
+</div>
+
+<script>
+(function(){
+  function apply(lang){
+    var zh = lang === 'zh';
+    document.documentElement.lang = zh ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-zh]').forEach(function(el){ el.textContent = el.getAttribute(zh ? 'data-zh' : 'data-en'); });
+    document.querySelectorAll('[data-zh-html]').forEach(function(el){ el.innerHTML = el.getAttribute(zh ? 'data-zh-html' : 'data-en-html'); });
+    document.querySelectorAll('[data-lang-btn]').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-lang-btn') === lang); });
+    document.title = zh ? '留白 Liubai - 技术支持' : 'Liubai - Technical Support';
+    try{ localStorage.setItem('liubai-lang', lang); }catch(e){}
+  }
+  var saved = null;
+  try{ saved = localStorage.getItem('liubai-lang'); }catch(e){}
+  var initial = (saved === 'zh' || saved === 'en') ? saved
+    : ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.getAttribute('data-lang-btn')); });
+  });
+  apply(initial);
+})();
+</script>
+</body>
+</html>
